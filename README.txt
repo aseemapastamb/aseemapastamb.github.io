@@ -1,40 +1,27 @@
-Prologue by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+Aseem Apastamb — Software Engineering Portfolio
+https://aseemapastamb.github.io
 
+Overview
+--------
+Personal software engineering portfolio showcasing commercial Unreal Engine (UE4/UE5) co-development experience, custom C++/OpenGL engines, real-time graphics, AI systems, and academic research.
 
-This is Prologue, a simple, single page responsive site template. It features a
-clean, minimalistic design and a sticky sidebar with navigation-linked scrolling.
+Structure
+---------
+- portfolio2026.html       Main portfolio page (Tailwind CSS, interactive project filters, case study & architecture modals)
+- projects/                Dedicated detail pages for each engineering project:
+  - dtbb.html              Drifty Thrifty Bang Bang (C++, Lua, OpenGL, Type Reflection)
+  - lightsout.html         Lights Out — Custom ECS Engine (C++, OpenGL, Level Editor)
+  - rendering.html         3D Graphics Framework (Deferred Shading, Moment Shadow Maps, PBR/IBL, AO)
+  - 2dengine.html          Modular 2D Game Engine (C++, 2D Physics, Serialization)
+  - curves.html            Bezier Curves & B-Splines (Unity, C#, De Casteljau, Newton Form, Cubic Splines)
+  - bt-planner.html        Behaviour Tree – Planning System Hybrid (Unity, C#, GOAP)
+  - fer-app.html           Facial Expression Recognition Web App (Python, TensorFlow, OpenCV, Flask)
+  - jumpingjack.html       Jumping Jack (Unreal Engine 5, CauseJam 15 / Games For Love)
+  - boxshooter.html        Box Shooter (Unity3D, C#)
+  - rollermadness.html     Roller Madness (Unity3D, C#)
+- resources/               Project screenshots, architecture diagrams, thumbnails, and PDF resumes
+- index.html               Legacy portfolio site (and root *.html legacy project pages)
 
-Demo content images* are courtesy of the ridiculously talented Felicia Simion. Check out
-more of her amazing work over at deviantART:
-
-http://ineedchemicalx.deviantart.com/
-
-(* = Not included! Only meant for use with my own on-site demo, so please do NOT download
-and/or use any of Felicia's work without her explicit permission!)
-
-Demo banner images* courtesy of Unsplash, a radtastic collection of CC0 (public domain)
-images you can use for pretty much whatever.
-
-(* = Not included)
-
-AJ
-aj@lkn.io | @ajlkn
-
-PS: Not sure how to get that contact form working? Give formspree.io a try (it's awesome).
-
-
-Credits:
-
-	Demo Images:
-		Felicia Simion (ineedchemicalx.deviantart.com)
-		Unsplash (unsplash.com)
-
-	Icons:
-		Font Awesome (fontawesome.io)
-
-	Other
-		jQuery (jquery.com)
-		Scrollex (github.com/ajlkn/jquery.scrollex)
-		Responsive Tools (github.com/ajlkn/responsive-tools)
+Legacy Template Credits
+-----------------------
+The legacy pages (index.html and root project HTML files) were originally built on the Prologue template by HTML5 UP (html5up.net | @ajlkn), licensed under CCA 3.0.

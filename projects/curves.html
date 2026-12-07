@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bezier Curves &amp; B-Splines | Aseem Apastamb</title>
+  <meta name="description" content="Interactive computational geometry framework in Unity and C# implementing De Casteljau polynomials, Bezier curves, Newton-form interpolation, and cubic splines." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #0b0f17; color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    .card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65), 0 0 20px -5px rgba(56, 189, 248, 0.12);
+    }
+    .lightbox-backdrop { background-color: rgba(5, 8, 14, 0.88); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">←</span>
+          <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-100 group-hover:text-sky-400 transition">Back to Portfolio</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+          <a href="#overview" class="hover:text-sky-400 transition py-2">Overview</a>
+          <a href="#part1" class="hover:text-sky-400 transition py-2">Polynomials</a>
+          <a href="#part2" class="hover:text-sky-400 transition py-2">Bezier Curves</a>
+          <a href="#part3" class="hover:text-sky-400 transition py-2">Newton Form</a>
+          <a href="#part4" class="hover:text-sky-400 transition py-2">Cubic Splines</a>
+        </nav>
+
+        <a href="https://github.com/aseemapastamb/MAT500" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161f30] hover:bg-gray-800 border border-gray-700 hover:border-sky-400/50 font-mono text-xs text-sky-400 transition">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="overview" class="relative bg-grid-pattern border-b border-gray-800/80">
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-500/[0.06] via-transparent to-[#0b0f17] pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 font-mono text-xs text-sky-300 uppercase tracking-wider">
+          Graphics &amp; Tools
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#111827] border border-gray-800 font-mono text-xs text-gray-400">
+          DigiPen MS (MAT500) • Unity / C#
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-100 mb-5">
+        Bezier Curves &amp; B-Splines
+      </h1>
+      <p class="max-w-3xl text-base sm:text-lg text-gray-300 leading-relaxed mb-8">
+        An interactive real-time computational geometry framework built in Unity and C# enabling users to author, drag, add, and remove control points to evaluate polynomials, Bezier curves, interpolating Newton-form curves, and C2-continuous cubic splines—optimized to stay smooth even at high polynomial degrees.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C#</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unity</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-300">De Casteljau</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-emerald-300">B-Splines</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Newton Form</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Editor Gizmos</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-10">
+        <a href="https://github.com/aseemapastamb/MAT500" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-sm transition">
+          <span>View Source on GitHub</span>
+          <span>↗</span>
+        </a>
+        <a href="#part1"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#161f30] hover:bg-gray-800 text-gray-100 border border-gray-700 font-semibold text-sm transition">
+          <span>Explore All 4 Modules</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-[#111827] shadow-2xl">
+        <img src="../resources/mat500projects/project2/20pointssmallt.png" alt="De Casteljau Bezier curve with 20 control points and shell visualization" class="w-full max-h-[480px] object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 1 -->
+  <section id="part1" class="py-16 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">Module 01 // Bernstein Basis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">De Casteljau Algorithm for Polynomial Functions</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-3xl leading-relaxed">
+          Demonstrates how Bernstein polynomial coefficients shape a polynomial graph across degrees 1 through 20, with live switching between Nested Linear Interpolation (NLI / De Casteljau) and Bernstein Basis (BB-form) evaluation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project1/degree1.png" alt="Degree 1 polynomial function in BB-form / NLI" class="w-full h-56 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">Degree 1 (Default)</span>Linear baseline controlled by Bernstein coefficients.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project1/degree7.png" alt="Degree 7 polynomial with NLI / BB-form dropdown" class="w-full h-56 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-emerald-400 block mb-1">Degree 7</span>Live toggle between NLI (De Casteljau) and BB-form evaluation.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project1/degree15.png" alt="Degree 15 high-order polynomial curve" class="w-full h-56 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">Degree 15</span>Supports interactive degrees up to d = 20 in real time.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 2 -->
+  <section id="part2" class="py-16 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">Module 02 // Parametric Curves</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">De Casteljau Algorithm for Bezier Curves</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-3xl leading-relaxed">
+          Extends evaluation with Midpoint Subdivision alongside NLI and BB-form. Control points move freely in 2D space, while the interactive t-value slider renders intermediate blue De Casteljau shells in real time.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project2/4points.png" alt="Cubic Bezier curve with 4 free control points and blue De Casteljau shells" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">4 Control Points + Shells</span>Interactive control polygon with blue intermediate interpolation shells controlled by the t-value slider.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project2/4pointssmallt.png" alt="4 control points Bezier curve evaluated at a smaller t-value" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-emerald-400 block mb-1">Shell Evaluation (Low t)</span>Real-time geometric subdivision showing curve convergence near the start of the parameter interval.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project2/20points.png" alt="20-point high-degree Bezier curve with Midpoint Subdivision" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">20 Control Points</span>Midpoint Subdivision, NLI, and BB-form evaluation running interactively at high point counts.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project2/20pointssmallt.png" alt="20-point Bezier curve with shells at small t" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-emerald-400 block mb-1">20 Points — Nested Shells</span>Visualizing nested linear interpolation shells across a 20-point control polygon.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3 -->
+  <section id="part3" class="py-16 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">Module 03 // Divided Differences</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Interpolating Polynomials (Newton Form)</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-3xl leading-relaxed">
+          Constructs a parametric polynomial that passes directly through every user-placed control point, computed via Newton Form divided differences.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project3/7points.png" alt="Newton Form interpolating polynomial passing through 7 points" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">7-Point Interpolation</span>Exact parametric curve passing through all 7 control points.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project3/20points.png" alt="Newton Form interpolating polynomial with 20 points showing Runge oscillation" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-emerald-400 block mb-1">20-Point Interpolation</span>High-degree Newton-form evaluation demonstrating why piecewise splines outperform single high-degree polynomials.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 4 -->
+  <section id="part4" class="py-16 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">Module 04 // C2 Continuity</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Interpolating Cubic Splines</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-3xl leading-relaxed">
+          Solves a linear system built from standard basis spline functions to produce C2-continuous interpolating cubic splines—yielding dramatically smoother curves than high-degree polynomials without oscillation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project4/7points.png" alt="Interpolating cubic spline through 7 control points" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-sky-400 block mb-1">7-Point Cubic Spline</span>Smooth piecewise cubic curve solved via standard basis spline linear systems.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/mat500projects/project4/20points.png" alt="Interpolating cubic spline through 20 control points" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4 text-xs text-gray-300"><span class="font-mono text-emerald-400 block mb-1">20-Point Cubic Spline</span>Maintains stable curvature and smoothness even across 20 control points.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Navigation -->
+  <footer class="py-10 bg-[#090d14]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="2dengine.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+        <span>← Prev: Modular 2D Game Engine</span>
+      </a>
+      <a href="../portfolio2026.html#projects" class="font-mono text-xs text-gray-400 hover:text-sky-400 transition">All Projects</a>
+      <a href="bt-planner.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-400 transition">
+        <span>Next: Behaviour Tree – Planning Hybrid →</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 lightbox-backdrop" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Close preview"
+              class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-700 font-mono text-xs text-gray-200 hover:text-sky-400 cursor-pointer">
+        Close ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl border border-gray-700 bg-[#0b0f17]" />
+      <p id="lightbox-caption" class="mt-3 text-center text-xs sm:text-sm font-mono text-gray-300"></p>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    function openLightbox(src, caption) {
+      lightboxImg.src = src; lightboxImg.alt = caption || ''; lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden'); lightbox.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+  </script>
+</body>
+</html>

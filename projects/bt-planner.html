@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behaviour Tree – Planning Hybrid | Aseem Apastamb</title>
+  <meta name="description" content="Hybrid autonomous agent AI architecture in Unity and C# combining deterministic Behaviour Trees with dynamic goal-oriented Planning Systems." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #0b0f17; color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    .card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65), 0 0 20px -5px rgba(56, 189, 248, 0.12);
+    }
+    .lightbox-backdrop { background-color: rgba(5, 8, 14, 0.88); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">←</span>
+          <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-100 group-hover:text-sky-400 transition">Back to Portfolio</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+          <a href="#overview" class="hover:text-sky-400 transition py-2">Overview</a>
+          <a href="#architecture" class="hover:text-sky-400 transition py-2">Architecture</a>
+          <a href="#simulation" class="hover:text-sky-400 transition py-2">Simulation</a>
+        </nav>
+
+        <a href="../portfolio2026.html#projects"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161f30] hover:bg-gray-800 border border-gray-700 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+          <span>Projects</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="overview" class="relative bg-grid-pattern border-b border-gray-800/80">
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/[0.06] via-transparent to-[#0b0f17] pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 font-mono text-xs text-emerald-300 uppercase tracking-wider">
+          AI &amp; Full-Stack
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#111827] border border-gray-800 font-mono text-xs text-gray-400">
+          Jan 2022 – Apr 2022 • Unity / C#
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-100 mb-5">
+        Behaviour Tree – Planning System Hybrid
+      </h1>
+      <p class="max-w-3xl text-base sm:text-lg text-gray-300 leading-relaxed mb-8">
+        A hybrid autonomous decision-making architecture built in C# and Unity that combines the deterministic, reactive execution control of Behaviour Trees with the dynamic multi-step goal-solving flexibility of Goal-Oriented Action Planning (GOAP).
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-10">
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C#</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unity</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-emerald-300">Behaviour Trees</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-purple-300">AI Planning (GOAP)</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-300">Multi-Agent Simulation</span>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-[#111827] shadow-2xl">
+        <img src="../resources/bt-planner/bt-planner-1.png" alt="Multi-agent Unity simulation showing Student, Monitor, and Bully with live Ideal and Current World State overlays" class="w-full max-h-[480px] object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="architecture" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">01 // Decision Architecture</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">How the Hybrid System Works</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-2">Deterministic Reactive Layer</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Behaviour Tree selectors, sequences, and guards govern high-priority reactive responses so agents immediately respond to urgent environmental changes without waiting on a full replan.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-purple-300 mb-2">Weighted Goal-Oriented Planner</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Evaluates symbolic Current World State predicates against weighted Ideal World State goals, dynamically synthesizing action sequences whenever world state preconditions shift.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Live World State Telemetry</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Built a real-time Unity inspection overlay allowing selection of any simulated agent (Monitor, Student, or Bully) to watch predicate states and goal priority weights update frame-by-frame.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulation Showcase -->
+  <section id="simulation" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">02 // Multi-Agent Scenario</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Live Simulation &amp; State Transitions</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-3xl leading-relaxed">
+          In the testbed scenario, three autonomous agents—<strong class="text-gray-200">Monitor</strong>, <strong class="text-gray-200">Student</strong>, and <strong class="text-gray-200">Bully</strong>—interact under shared symbolic world predicates. As observations change, the Monitor's goal weights dynamically reprioritize between tracking the Bully and checking on the Student.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/bt-planner/bt-planner-1.png" alt="Monitor prioritizing Bully surveillance (BULLYSEENBYMONITOR weight 5.00)" class="w-full h-72 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">State 1 — Prioritizing Bully Surveillance</span>
+            With <code class="text-xs text-emerald-300">BULLYSEENBYMONITOR</code> weighted highest (5.00) and <code class="text-xs text-sky-300">MONITORATBULLYPOS</code> at 4.00, the Monitor plans movement to keep the Bully in sight and intercept aggression.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/bt-planner/bt-planner-2.png" alt="Monitor reprioritizing Student safety (KIDSEENBYMONITOR weight 5.00)" class="w-full h-72 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-emerald-400 block mb-1">State 2 — Dynamic Replanning Toward Student</span>
+            As world predicates shift (<code class="text-xs text-emerald-300">KIDSEENBYMONITOR</code> rises to weight 5.00 and <code class="text-xs text-sky-300">MONITORATKIDPOS</code> to 4.00), the planner seamlessly redirects the Monitor toward the Student without hard-coded state transitions.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Navigation -->
+  <footer class="py-10 bg-[#090d14]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="curves.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+        <span>← Prev: Bezier Curves &amp; B-Splines</span>
+      </a>
+      <a href="../portfolio2026.html#projects" class="font-mono text-xs text-gray-400 hover:text-sky-400 transition">All Projects</a>
+      <a href="fer-app.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-400 transition">
+        <span>Next: Facial Expression Recognition App →</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 lightbox-backdrop" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Close preview"
+              class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-700 font-mono text-xs text-gray-200 hover:text-sky-400 cursor-pointer">
+        Close ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl border border-gray-700 bg-[#0b0f17]" />
+      <p id="lightbox-caption" class="mt-3 text-center text-xs sm:text-sm font-mono text-gray-300"></p>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    function openLightbox(src, caption) {
+      lightboxImg.src = src; lightboxImg.alt = caption || ''; lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden'); lightbox.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Graphics Framework | Aseem Apastamb</title>
+  <meta name="description" content="3D Graphics Framework — Real-time C++ and OpenGL/GLSL deferred renderer with Moment Shadow Maps, PBR/IBL, compute shader blur, and ambient occlusion." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #0b0f17; color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    .card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65), 0 0 20px -5px rgba(56, 189, 248, 0.12);
+    }
+    .lightbox-backdrop { background-color: rgba(5, 8, 14, 0.88); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">←</span>
+          <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-100 group-hover:text-sky-400 transition">Back to Portfolio</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+          <a href="#overview" class="hover:text-sky-400 transition py-2">Overview</a>
+          <a href="#pipeline" class="hover:text-sky-400 transition py-2">Pipeline</a>
+          <a href="#gbuffer" class="hover:text-sky-400 transition py-2">G-Buffer</a>
+          <a href="#lighting" class="hover:text-sky-400 transition py-2">Lighting &amp; Shadows</a>
+        </nav>
+
+        <a href="https://github.com/aseemapastamb/cs562-ao" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161f30] hover:bg-gray-800 border border-gray-700 hover:border-sky-400/50 font-mono text-xs text-sky-400 transition">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="overview" class="relative bg-grid-pattern border-b border-gray-800/80">
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-500/[0.06] via-transparent to-[#0b0f17] pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 font-mono text-xs text-sky-300 uppercase tracking-wider">
+          Graphics &amp; Tools
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#111827] border border-gray-800 font-mono text-xs text-gray-400">
+          Jan 2023 – Apr 2023 • DigiPen MS (CS562)
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-100 mb-5">
+        3D Graphics Framework
+      </h1>
+      <p class="max-w-3xl text-base sm:text-lg text-gray-300 leading-relaxed mb-8">
+        A real-time C++ and OpenGL/GLSL rendering framework engineered to experiment with advanced lighting and shadowing pipelines—including deferred shading, Moment Shadow Maps blurred via compute shaders, physically-based rendering with HDR image-based lighting, and screen-space ambient occlusion.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C++</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-300">OpenGL</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-300">GLSL &amp; Compute Shaders</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-emerald-300">Deferred Shading</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Moment Shadow Maps</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">PBR / IBL / AO</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-10">
+        <a href="https://github.com/aseemapastamb/cs562-ao" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-sm transition">
+          <span>View Source on GitHub</span>
+          <span>↗</span>
+        </a>
+        <a href="#gbuffer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#161f30] hover:bg-gray-800 text-gray-100 border border-gray-700 font-semibold text-sm transition">
+          <span>Inspect G-Buffer &amp; Passes</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-[#111827] shadow-2xl">
+        <img src="../resources/rendering/deferred.png" alt="Deferred shading final rendered scene" class="w-full max-h-[480px] object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Overview -->
+  <section id="pipeline" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">01 // Rendering Pipeline</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Technical Highlights</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Two-Pass Deferred Shading</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Separates geometry rasterization from lighting evaluation. Pass 1 writes world position, normals, diffuse, and specular buffers into the G-Buffer; Pass 2 runs expensive illumination strictly on visible front-most pixels, scaling smoothly to many local light sources.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-2">Soft Shadows via Moment Shadow Maps</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Implemented Variance and Moment Shadow Map algorithms for realistic soft penumbras, leveraging separable horizontal and vertical compute-shader blur passes on the shadow map.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">PBR &amp; HDR Image-Based Lighting</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Combined physically-based shading with HDR environment maps, global tone mapping, and linear/sRGB color-space conversion for natural material response.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-2">Ambient Occlusion</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Added ambient occlusion to darken creases and contact boundaries, deepening geometric readability across complex multi-mesh scenes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G-Buffer Breakdown -->
+  <section id="gbuffer" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">02 // Geometry Pass</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">G-Buffer Render Targets</h2>
+        <p class="text-sm text-gray-400 mt-2 max-w-2xl">
+          The four render targets captured during Pass 1 and consumed by the deferred lighting pass. Click any target to inspect full resolution.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/gbuffer1.png" alt="G-Buffer Texture 1 — World Space Position" class="w-full h-48 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4">
+            <span class="font-mono text-xs text-sky-400 block mb-0.5">Target 01</span>
+            <p class="text-xs text-gray-300">World-space object positions</p>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/gbuffer2.png" alt="G-Buffer Texture 2 — Surface Normals" class="w-full h-48 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4">
+            <span class="font-mono text-xs text-emerald-400 block mb-0.5">Target 02</span>
+            <p class="text-xs text-gray-300">Encoded surface normals</p>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/gbuffer3.png" alt="G-Buffer Texture 3 — Material Diffuse Albedo" class="w-full h-48 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4">
+            <span class="font-mono text-xs text-sky-400 block mb-0.5">Target 03</span>
+            <p class="text-xs text-gray-300">Material diffuse colors</p>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/gbuffer4.png" alt="G-Buffer Texture 4 — Material Specular Color" class="w-full h-48 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-4">
+            <span class="font-mono text-xs text-emerald-400 block mb-0.5">Target 04</span>
+            <p class="text-xs text-gray-300">Material specular properties</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Lights & Soft Shadows -->
+  <section id="lighting" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">03 // Lighting &amp; Shadows</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Local Lights &amp; Moment Shadow Maps</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/locallights.png" alt="Scene illuminated by multiple blue local lights" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">Deferred Local Lights</span>
+            Deferred shading allows rendering a large number of local point lights efficiently across the scene.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/locallights2.png" alt="Debug visualization of local light bounding spheres" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-emerald-400 block mb-1">Light Volume Debug Overlay</span>
+            Visualizing the bounding range of influence for each local light volume used to cull deferred light accumulation.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/blurredshadow.png" alt="Soft shadows produced with Moment Shadow Maps" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">Moment Shadow Maps</span>
+            Soft shadows rendered via Moment Shadow Maps filtered with custom OpenGL compute shaders.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/rendering/horiblur.png" alt="Intermediate horizontal compute-shader blur pass output" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-emerald-400 block mb-1">Separable Compute Shader Blur</span>
+            Intermediate output of the horizontal blur pass before the vertical pass finalizes the filtered shadow map.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Navigation -->
+  <footer class="py-10 bg-[#090d14]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="lightsout.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+        <span>← Prev: Lights Out</span>
+      </a>
+      <a href="../portfolio2026.html#projects" class="font-mono text-xs text-gray-400 hover:text-sky-400 transition">All Projects</a>
+      <a href="2dengine.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-400 transition">
+        <span>Next: Modular 2D Game Engine →</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 lightbox-backdrop" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Close preview"
+              class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-700 font-mono text-xs text-gray-200 hover:text-sky-400 cursor-pointer">
+        Close ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl border border-gray-700 bg-[#0b0f17]" />
+      <p id="lightbox-caption" class="mt-3 text-center text-xs sm:text-sm font-mono text-gray-300"></p>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    function openLightbox(src, caption) {
+      lightboxImg.src = src; lightboxImg.alt = caption || ''; lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden'); lightbox.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+  </script>
+</body>
+</html>

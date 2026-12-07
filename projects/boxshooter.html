@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Box Shooter | Aseem Apastamb</title>
+  <meta name="description" content="Box Shooter — 3D first-person shooter prototype built in Unity3D and C# featuring dynamic target spawning, moving platforms, and interactive UI." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #0b0f17; color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    .card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65), 0 0 20px -5px rgba(56, 189, 248, 0.12);
+    }
+    .lightbox-backdrop { background-color: rgba(5, 8, 14, 0.88); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">←</span>
+          <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-100 group-hover:text-sky-400 transition">Back to Portfolio</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+          <a href="#overview" class="hover:text-sky-400 transition py-2">Overview</a>
+          <a href="#contributions" class="hover:text-sky-400 transition py-2">Contributions</a>
+          <a href="#gallery" class="hover:text-sky-400 transition py-2">Snippets</a>
+        </nav>
+
+        <a href="https://github.com/aseemapastamb/Box-Shooter" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161f30] hover:bg-gray-800 border border-gray-700 hover:border-sky-400/50 font-mono text-xs text-sky-400 transition">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="overview" class="relative bg-grid-pattern border-b border-gray-800/80">
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-500/[0.06] via-transparent to-[#0b0f17] pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="px-3 py-1 rounded-full bg-gray-800 border border-gray-700 font-mono text-xs text-gray-300 uppercase tracking-wider">
+          Earlier Prototypes
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#111827] border border-gray-800 font-mono text-xs text-gray-400">
+          Unity3D • C# • Michigan State University Course
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-100 mb-5">
+        Box Shooter
+      </h1>
+      <p class="max-w-3xl text-base sm:text-lg text-gray-300 leading-relaxed mb-8">
+        A 3D first-person arcade shooter prototype developed in Unity3D and C# as part of Professor Brian Winn's game development course at Michigan State University. Players race against a countdown timer to hit target scores across two custom levels filled with moving platforms and randomized target spawns.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unity3D</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-300">C# Scripting</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-emerald-300">3D FPS Mechanics</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unity UI</span>
+        <span class="px-3 py-1 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Level Design</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-10">
+        <a href="https://github.com/aseemapastamb/Box-Shooter" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-sm transition">
+          <span>View Source on GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-[#111827] shadow-2xl">
+        <img src="../resources/boxshooter/pic4.png" alt="Box Shooter Unity 3D gameplay and UI" class="w-full max-h-[480px] object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contributions -->
+  <section id="contributions" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">01 // Gameplay Implementation</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Key Contributions</h2>
+      </div>
+
+      <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-8">
+        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed">
+          <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-mono mt-0.5">▹</span><span>Created a 3D first-person shooter prototype using the Unity3D engine and C#.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-mono mt-0.5">▹</span><span>Implemented projectile firing, distinct target box behaviors (score bonuses, time modifiers, penalties), randomized spawners, and moving platforms.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-mono mt-0.5">▹</span><span>Built interactive score/timer HUDs, dynamic game-state menus, and designed 2 playable levels.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">02 // Visual Showcase</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Project Snippets</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/boxshooter/pic1.png" alt="Box Shooter target types and timed score objective" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">Target Types &amp; Core Loop</span>
+            Distinct box types award different score or timer effects as players push to reach the target score before time expires.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/boxshooter/pic2.png" alt="Random spawns, moving platforms, and dynamic menus" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-emerald-400 block mb-1">Dynamic Arena &amp; Spawners</span>
+            Randomized target spawning, moving platforms, and responsive menu states keep each run varied.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/boxshooter/pic3.png" alt="First-person shooter camera and aiming in Unity" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">Unity Engine Fundamentals</span>
+            Foundational hands-on work with Unity's 3D scene hierarchy, physics colliders, and projectile prefabs.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <img src="../resources/boxshooter/pic4.png" alt="Unity UI HUD and C# gameplay scripting" class="w-full h-64 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-emerald-400 block mb-1">Unity UI &amp; C# Scripting</span>
+            Integrated real-time scoring feedback, timer updates, and win/loss UI transitions via C# managers.
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover md:col-span-2">
+          <img src="../resources/boxshooter/pic5.png" alt="Second designed level in Box Shooter" class="w-full max-h-96 object-cover cursor-zoom-in" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption class="p-5 text-sm text-gray-300 leading-relaxed">
+            <span class="font-mono text-xs text-sky-400 block mb-1">Two Custom Levels</span>
+            Designed two distinct arena layouts with escalating target density and platform movement.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Navigation -->
+  <footer class="py-10 bg-[#090d14]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="jumpingjack.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+        <span>← Prev: Jumping Jack</span>
+      </a>
+      <a href="../portfolio2026.html#projects" class="font-mono text-xs text-gray-400 hover:text-sky-400 transition">All Projects</a>
+      <a href="rollermadness.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-sky-400 transition">
+        <span>Next: Roller Madness →</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 lightbox-backdrop" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Close preview"
+              class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-700 font-mono text-xs text-gray-200 hover:text-sky-400 cursor-pointer">
+        Close ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl border border-gray-700 bg-[#0b0f17]" />
+      <p id="lightbox-caption" class="mt-3 text-center text-xs sm:text-sm font-mono text-gray-300"></p>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    function openLightbox(src, caption) {
+      lightboxImg.src = src; lightboxImg.alt = caption || ''; lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden'); lightbox.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+  </script>
+</body>
+</html>
