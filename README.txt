@@ -7,7 +7,7 @@ Personal software engineering portfolio showcasing commercial Unreal Engine (UE4
 
 Structure
 ---------
-- portfolio2026.html       Main portfolio page (Tailwind CSS, interactive project filters, case study & architecture modals)
+- index.html               Main portfolio page (Tailwind CSS, interactive project filters, case study & architecture modals)
 - projects/                Dedicated detail pages for each engineering project:
   - dtbb.html              Drifty Thrifty Bang Bang (C++, Lua, OpenGL, Type Reflection)
   - lightsout.html         Lights Out — Custom ECS Engine (C++, OpenGL, Level Editor)
@@ -20,8 +20,8 @@ Structure
   - boxshooter.html        Box Shooter (Unity3D, C#)
   - rollermadness.html     Roller Madness (Unity3D, C#)
 - resources/               Project screenshots, architecture diagrams, thumbnails, and PDF resumes
-- index.html               Legacy portfolio site (and root *.html legacy project pages)
+- index_legacy.html        Legacy portfolio site (and root *.html legacy project pages)
 
 Legacy Template Credits
 -----------------------
-The legacy pages (index.html and root project HTML files) were originally built on the Prologue template by HTML5 UP (html5up.net | @ajlkn), licensed under CCA 3.0.
+The legacy pages (index_legacy.html and root project HTML files) were originally built on the Prologue template by HTML5 UP (html5up.net | @ajlkn), licensed under CCA 3.0.

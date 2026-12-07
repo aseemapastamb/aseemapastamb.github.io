@@ -69,7 +69,7 @@
   <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2.5 group">
+        <a href="../index.html#projects" class="inline-flex items-center gap-2.5 group">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">
             ←
           </span>
@@ -200,7 +200,7 @@
       </div>
 
       <div class="rounded-2xl overflow-hidden border border-gray-800 bg-[#111827] aspect-video max-w-4xl mx-auto shadow-xl">
-        <video controls preload="metadata" playsinline poster="../resources/dtbb/dtbb_thumb.jpg" class="w-full h-full object-contain bg-black">
+        <video controls preload="metadata" playsinline crossorigin="anonymous" data-drive-id="1VUd6h80JtvTeHceSvVf8TrqOwsvcoFZ1" poster="../resources/dtbb/dtbb_thumb.jpg" class="w-full h-full object-contain bg-black">
           <source src="https://drive.usercontent.google.com/download?id=1VUd6h80JtvTeHceSvVf8TrqOwsvcoFZ1&export=download&confirm=t" type="video/mp4" />
           Your browser does not support HTML5 video playback.
         </video>
@@ -264,7 +264,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
             <div class="aspect-video bg-[#0b0f17]">
-              <video controls preload="metadata" playsinline class="w-full h-full object-contain bg-black">
+              <video controls preload="metadata" playsinline crossorigin="anonymous" data-drive-id="1krHyCEzT3tncVDiLMoW7hYmsEdZvOpYO" class="w-full h-full object-contain bg-black">
                 <source src="https://drive.usercontent.google.com/download?id=1krHyCEzT3tncVDiLMoW7hYmsEdZvOpYO&export=download&confirm=t" type="video/mp4" />
               </video>
             </div>
@@ -279,7 +279,7 @@
 
           <div class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
             <div class="aspect-video bg-[#0b0f17]">
-              <video controls preload="metadata" playsinline class="w-full h-full object-contain bg-black">
+              <video controls preload="metadata" playsinline crossorigin="anonymous" data-drive-id="1DBI37aybHUopktMNdwL4edWY2mL1gVJe" class="w-full h-full object-contain bg-black">
                 <source src="https://drive.usercontent.google.com/download?id=1DBI37aybHUopktMNdwL4edWY2mL1gVJe&export=download&confirm=t" type="video/mp4" />
               </video>
             </div>
@@ -294,7 +294,7 @@
 
           <div class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
             <div class="aspect-video bg-[#0b0f17]">
-              <video controls preload="metadata" playsinline class="w-full h-full object-contain bg-black">
+              <video controls preload="metadata" playsinline crossorigin="anonymous" data-drive-id="10yLx_QWe0_TLyrYf4jViAiNksQ07DCC7" class="w-full h-full object-contain bg-black">
                 <source src="https://drive.usercontent.google.com/download?id=10yLx_QWe0_TLyrYf4jViAiNksQ07DCC7&export=download&confirm=t" type="video/mp4" />
               </video>
             </div>
@@ -309,7 +309,7 @@
 
           <div class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
             <div class="aspect-video bg-[#0b0f17]">
-              <video controls preload="metadata" playsinline class="w-full h-full object-contain bg-black">
+              <video controls preload="metadata" playsinline crossorigin="anonymous" data-drive-id="1i1OeP5-dIGkApOltQ6y5KcmJQ2pKEjVC" class="w-full h-full object-contain bg-black">
                 <source src="https://drive.usercontent.google.com/download?id=1i1OeP5-dIGkApOltQ6y5KcmJQ2pKEjVC&export=download&confirm=t" type="video/mp4" />
               </video>
             </div>
@@ -329,7 +329,7 @@
   <!-- Project Navigation Footer -->
   <footer class="py-10 bg-[#090d14]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <a href="../portfolio2026.html#projects" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-300 hover:text-sky-400 transition">
         <span>← All Projects</span>
       </a>
       <p class="text-xs font-mono text-gray-500">© 2026 Aseem Apastamb</p>
@@ -370,6 +370,24 @@
     }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    // Fallback to Google Drive preview iframe if direct MP4 stream fails to load
+    document.querySelectorAll('video[data-drive-id]').forEach(video => {
+      const swapToPreview = () => {
+        const id = video.dataset.driveId;
+        if (!id || !video.parentElement) return;
+        const iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full';
+        iframe.src = `https://drive.google.com/file/d/${id}/preview`;
+        iframe.allow = 'autoplay; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.frameBorder = '0';
+        video.replaceWith(iframe);
+      };
+      video.addEventListener('error', swapToPreview);
+      const srcEl = video.querySelector('source');
+      if (srcEl) srcEl.addEventListener('error', swapToPreview);
     });
   </script>
 </body>
