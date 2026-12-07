@@ -1,229 +1,1621 @@
-<!DOCTYPE HTML>
-<!--
-	Prologue by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Aseem Apastamb</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aseem Apastamb | Software Engineer</title>
+  <meta name="description" content="Portfolio of Aseem Apastamb — Software Engineer specializing in C++, Unreal Engine (UE4/UE5), frame/GPU profiling, and real-time systems performance." />
 
-		<!-- Header -->
-			<div id="header">
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-				<div class="top">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#111827',
+            surfaceElevated: '#161f30',
+            borderSubtle: '#1f2937',
+            cyanAccent: '#38bdf8',
+            emeraldAccent: '#34d399',
+          }
+        }
+      }
+    };
+  </script>
 
-					<!-- Logo -->
-						<div id="logo">
-							<span class="image avatar48"><img src="resources/aseem.jpg" alt="" /></span>
-							<h1 id="title">Aseem Apastamb</h1>
-						</div>
+  <style>
+    /* Base obsidian styling and subtle background grid */
+    body {
+      background-color: #0b0f17;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
 
-					<!-- Nav -->
-						<nav id="nav">
-							<ul>
-								<li><a href="#about" id="about-link"><span class="icon solid fa-user">About Me</span></a></li>
-								<li><a href="#projects" id="projects-link"><span class="icon solid fa-th">Projects</span></a></li>
-								<li><a href="#publication" id="publication-link"><span class="icon solid fa-envelope-open-text">Publication</span></a></li>
-								<li><a href="#resume" id="resume-link"><span class="icon solid fa-file-alt">Resume</span></a></li>
-							</ul>
-						</nav>
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
 
-				</div>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
 
-				<div class="bottom">
+    /* Card hover transitions */
+    .card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65), 0 0 20px -5px rgba(56, 189, 248, 0.12);
+    }
 
-					<!-- Social Icons -->
-						<ul class="icons">
-							<li><a href="https://github.com/aseemapastamb" class="icon brands fa-github"><span class="label">Github</span></a></li>
-							<li><a href="https://www.linkedin.com/in/aseemapastamb/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href=mailto:"aseem.apastamb.05@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
+    /* Modal backdrop blur */
+    .modal-backdrop {
+      background-color: rgba(5, 8, 14, 0.82);
+      backdrop-filter: blur(6px);
+    }
 
-				</div>
+    /* Print-friendly resume clean mode */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      nav, #projects, #contact-bar, footer, .no-print {
+        display: none !important;
+      }
+      .bg-surface, .bg-surfaceElevated, .bg-obsidian {
+        background: #ffffff !important;
+        border-color: #d1d5db !important;
+        color: #111827 !important;
+      }
+      .text-gray-300, .text-gray-400, .text-gray-200 {
+        color: #374151 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
 
-			</div>
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-sm font-bold group-hover:bg-sky-400/20 transition">
+            &gt;_
+          </span>
+          <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-100 group-hover:text-sky-400 transition">
+            Aseem Apastamb
+          </span>
+        </a>
 
-		<!-- Main -->
-			<div id="main">
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+          <a href="#experience" class="hover:text-sky-400 transition py-2">Experience</a>
+          <a href="#projects" class="hover:text-sky-400 transition py-2">Projects</a>
+          <a href="#skills" class="hover:text-sky-400 transition py-2">Skills</a>
+          <a href="#publication" class="hover:text-sky-400 transition py-2">Publication</a>
+          <a href="#education" class="hover:text-sky-400 transition py-2">Education</a>
+          <a href="#resume" class="hover:text-emerald-400 transition py-2">Resume</a>
+        </nav>
 
-				<!-- About Me -->
-				<section id="about" class="three">
-					<div class="container">
+        <!-- Social Quick Icons + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://github.com/aseemapastamb" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+             class="p-2 rounded-lg text-gray-400 hover:text-gray-100 hover:bg-gray-800/80 border border-transparent hover:border-gray-700 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aseemapastamb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+             class="p-2 rounded-lg text-gray-400 hover:text-sky-400 hover:bg-gray-800/80 border border-transparent hover:border-gray-700 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+          <a href="mailto:aseem.apastamb.05@gmail.com" aria-label="Send Email"
+             class="p-2 rounded-lg text-gray-400 hover:text-emerald-400 hover:bg-gray-800/80 border border-transparent hover:border-gray-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
 
-						<header>
-							<h2>About Me</h2>
-						</header>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                  class="md:hidden p-2 rounded-lg text-gray-300 hover:bg-gray-800 border border-gray-800 focus:outline-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-						<p>
-							I am a highly motivated software engineer with a strong foundation in object-oriented programming.
-							I am experienced in game development and graphics programming.
-							I am a passionate and hard worker with excellent communication skills, and a deep desire for professional and personal improvement.
-						</p>
-						<p>
-							I graduated from DigiPen Institute of Technology with a Master's degree in Computer Science in April 2023.
-							I am excited to put my skills as a software engineer to use in developing great products!
-						</p>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800 bg-[#111827] px-4 py-3 space-y-1">
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">Skills</a>
+      <a href="#publication" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">Publication</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">Education</a>
+      <a href="#resume" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-gray-800">Resume</a>
+    </div>
+  </header>
 
-						<a href="#resume" download="AseemApastamb">Click here for my resume!</a>
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative bg-grid-pattern border-b border-gray-800/80">
+    <!-- Subtle radial glow -->
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-500/[0.06] via-transparent to-[#0b0f17] pointer-events-none"></div>
 
-					</div>
-				</section>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111827] border border-gray-800 text-xs sm:text-sm font-mono text-sky-400 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Software Engineer</span>
+      </div>
 
-				<!-- Projects -->
-				<section id="projects" class="one dark cover">
-					<div class="container">
+      <!-- Headline & Value Proposition -->
+      <div class="max-w-4xl">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-100 mb-5">
+          Aseem Apastamb
+        </h1>
+        <p id="hero-bio" class="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed font-normal mb-8">
+          Software Engineer with an MS in Computer Science (<span class="text-gray-100 font-medium">DigiPen, 3.92 GPA</span>) and nearly 3 years of commercial co-development experience diagnosing CPU/GPU bottlenecks, refactoring high-overhead scripting layers into compiled C++, and shipping production features across standalone VR, PC, and real-time 3D simulation platforms.
+        </p>
+      </div>
 
-						<header>
-							<h2>Projects</h2>
-						</header>
+      <!-- Primary CTAs + Contact Chips -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
+        <a href="#experience"
+           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-sm transition shadow-lg shadow-sky-400/15">
+          <span>Explore Commercial Work</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a href="#resume"
+           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#161f30] hover:bg-gray-800 text-gray-100 border border-gray-700 hover:border-emerald-400/50 font-semibold text-sm transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
 
-						<p>
-							I am a software engineer with a passion for developing games.
-							Over the course of my learning, I have had the opportunity to work on many different projects.
-							Here are some that I enjoyed the most!
-						</p>
+      <!-- Contact Quick Chips -->
+      <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-mono text-gray-400 mb-10">
+        <button type="button" onclick="copyEmail()"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#161f30] border border-gray-800 hover:border-sky-400/40 text-gray-300 transition cursor-pointer"
+                title="Click to copy email">
+          <span class="text-sky-400">@</span>
+          <span>aseem.apastamb.05@gmail.com</span>
+          <span id="hero-copy-badge" class="text-[11px] px-1.5 py-0.5 rounded bg-gray-800 text-gray-400">copy</span>
+        </button>
+        <a href="tel:+12065816532"
+           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#161f30] border border-gray-800 hover:border-gray-700 text-gray-300 transition">
+          <span class="text-emerald-400">#</span>
+          <span>(206) 581-6532</span>
+        </a>
+        <a href="https://github.com/aseemapastamb" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#161f30] border border-gray-800 hover:border-gray-700 text-gray-300 transition">
+          <span>github.com/aseemapastamb</span>
+          <span class="text-gray-500">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/aseemapastamb" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#161f30] border border-gray-800 hover:border-gray-700 text-gray-300 transition">
+          <span>linkedin.com/in/aseemapastamb</span>
+          <span class="text-gray-500">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-						<div class="row">
-							<div class="col-6 col-18-mobile">
-								<article class="item">
-									<a href="dtbb.html" class="image fit"><img src="resources/dtbb/dtbb_thumb.jpg" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Drifty Thrifty Bang Bang</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="rendering.html" class="image fit"><img src="resources/rendering/deferred.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">3D Graphics Framework</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="boxshooter.html" class="image fit"><img src="resources/boxshooter/pic4.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Box Shooter</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="curves.html" class="image fit"><img src="resources/mat500projects/project2/20pointssmallt.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Bezier Curves and B-Splines in Unity</h3>
-									</header>
-								</article>
-							</div>
-							<div class="col-6 col-18-mobile">
-								<article class="item">
-									<a href="lightsout.html" class="image fit"><img src="resources/lightsout/lightsout_title.jpg" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Lights Out</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="jumpingjack.html" class="image fit"><img src="resources/jumpingjack/jetpack-ui2.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Jumping Jack</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="rollermadness.html" class="image fit"><img src="resources/rollermadness/pic3.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">Roller Madness</h3>
-									</header>
-								</article>
-								<article class="item">
-									<a href="2dengine.html" class="image fit"><img src="resources/cs529gameengine/level2_1.png" alt="" /></a>
-									<header>
-										<h3 style="color:gray">2D Game Engine</h3>
-									</header>
-								</article>
-							</div>
-						</div>
+  <!-- ==================== COMMERCIAL EXPERIENCE SECTION ==================== -->
+  <section id="experience" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">01 // Production Track Record</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Commercial Experience</h2>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md">
+          Delivering C++ systems refactoring, frame/GPU profiling, UI architecture, and AI optimization across external studio codebases.
+        </p>
+      </div>
 
-					</div>
-				</section>
+      <!-- Disbelief Primary Company Container -->
+      <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-8 mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-6 border-b border-gray-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-1.5">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-100">Disbelief</h3>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-medium bg-sky-400/10 text-sky-300 border border-sky-400/30">
+                Junior Programmer
+              </span>
+            </div>
+            <p class="text-sm text-gray-400 italic">
+              Commercial co-development studio — delivering performance engineering, systems refactoring, UI, and AI across external client codebases.
+            </p>
+          </div>
+          <div class="font-mono text-xs sm:text-sm text-emerald-400 bg-emerald-400/10 border border-emerald-400/25 px-3 py-1.5 rounded-lg self-start md:self-center">
+            Mar 2024 – Dec 2026
+          </div>
+        </div>
 
-				<!-- Publication -->
-				<section id="publication" class="two">
-					<div class="container">
+        <!-- 3 NDA-Safe Commercial Case Study Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+          <!-- Case Study 1: Marvel's Deadpool VR -->
+          <article class="flex flex-col justify-between rounded-xl bg-[#161f30] border border-gray-800 p-5 sm:p-6 card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">
+                  Shipped / Public Title
+                </span>
+                <span class="font-mono text-xs text-gray-400">Meta Quest 3 / 3S</span>
+              </div>
 
-						<header>
-							<h2>Publication</h2>
-						</header>
+              <h4 class="text-lg font-bold text-gray-100 mb-1">Marvel's Deadpool VR</h4>
+              <p class="font-mono text-xs text-sky-400 mb-4">Unreal Engine 4 • Standalone Mobile XR</p>
 
-						<p>
-							During my undergraduate program in 2021, I worked with two other students and a professor to publish a research paper
-							for Springer's 3rd Computer Networks and Inventive Communication Technologies.
-						</p>
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">UE4</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">Unreal Insights</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">PIX</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">RenderDoc</span>
+              </div>
 
-						<a href="https://link.springer.com/chapter/10.1007/978-981-15-9647-6_17">Check it out!</a>
-						<p />
+              <!-- Impact Bullets -->
+              <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Profiled CPU and GPU frame bottlenecks on standalone Meta Quest 3/3S hardware using <strong class="text-gray-100">Unreal Insights, PIX, and RenderDoc</strong>, reducing frame times by <strong class="text-emerald-400 font-mono">up to 6 ms (50%)</strong> to maintain a target <strong class="text-gray-100 font-mono">72 Hz</strong> VR frame rate.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Increased gameplay performance by nativizing heavy Blueprint systems to C++ and optimizing core engine/gameplay subsystems, cutting tick overhead by <strong class="text-emerald-400 font-mono">up to 40%</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-400 font-mono mt-0.5">▹</span>
+                  <span>Untangled and broke hard asset reference dependencies to reduce memory footprint and improve level/asset load times.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-400 font-mono mt-0.5">▹</span>
+                  <span>Collaborated directly with an external co-development studio to integrate optimizations, resolve cross-team regressions, and maintain stability across shared builds.</span>
+                </li>
+              </ul>
+            </div>
 
-						<p>
-							The paper compared the performance of four popular machine learning algorithms - Naive Bayes, decision trees, logistic regression, and random forest -
-							on two popular benchmarked datasets, "wine quality" dataset and "glass identification" dataset.
-							To get a wider angle of the performance of these algorithms, we incorporated both binary and multi-class classification,
-							which also solved the problem of imbalance in the datasets.
-							We also took advantage of various performance metrics like accuracy, recall, precision, and F1-score.
-							This helped us figure out which algorithms performed better under what circumstances.
-						</p>
+            <div class="space-y-2.5">
+              <button type="button" onclick="openCaseStudyModal('deadpool')"
+                      class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-sky-400/10 border border-gray-800 hover:border-sky-400/40 text-xs font-mono text-sky-400 transition cursor-pointer">
+                <span>Inspect Engineering Breakdown</span>
+                <span>→</span>
+              </button>
+              <div class="grid grid-cols-3 gap-1.5">
+                <a href="https://www.meta.com/quest/marvels-deadpool-vr/" target="_blank" rel="noopener noreferrer"
+                   class="py-1.5 px-2 rounded-lg bg-emerald-400/10 hover:bg-emerald-400/20 border border-emerald-400/25 font-mono text-[11px] text-emerald-300 text-center transition truncate">
+                  Meta Store ↗
+                </a>
+                <a href="https://www.marvel.com/games/marvels-deadpool-vr" target="_blank" rel="noopener noreferrer"
+                   class="py-1.5 px-2 rounded-lg bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/25 font-mono text-[11px] text-sky-300 text-center transition truncate">
+                  Marvel ↗
+                </a>
+                <a href="https://www.youtube.com/watch?v=Lmm0qSBF_iQ" target="_blank" rel="noopener noreferrer"
+                   class="py-1.5 px-2 rounded-lg bg-[#0b0f17] hover:bg-gray-800 border border-gray-700 font-mono text-[11px] text-gray-300 text-center transition truncate">
+                  Trailer ↗
+                </a>
+              </div>
+            </div>
+          </article>
 
-						<p>
-							Getting a research paper published was a valuable experience for me.
-							It helped me get a better understanding of how the academic world functions.
-							The work leading up to publication - the research, the testing, and writing the paper itself, was an incredible learning experience.
-						</p>
+          <!-- Case Study 2: Undisclosed PC Title -->
+          <article class="flex flex-col justify-between rounded-xl bg-[#161f30] border border-gray-800 p-5 sm:p-6 card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-gray-800 text-gray-300 border border-gray-700">
+                  NDA Case Study
+                </span>
+                <span class="font-mono text-xs text-gray-400">PC Title</span>
+              </div>
 
-					</div>
-				</section>
+              <h4 class="text-lg font-bold text-gray-100 mb-1">Undisclosed PC Title</h4>
+              <p class="font-mono text-xs text-sky-400 mb-4">Unreal Engine 4 • UI Systems &amp; Multi-Team Co-Dev</p>
 
-				<!-- Resume -->
-				<section id="resume" class="one dark cover">
-					<div class="container">
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">UE4</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">UMG</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-sky-300">UI</span>
+              </div>
 
-						<header>
-							<h2>Resume</h2>
-						</header>
-						
-						<div class="table">
-							<div class="col-6 col-18-mobile">
+              <!-- Impact Bullets -->
+              <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-400 font-mono mt-0.5">▹</span>
+                  <span>Designed and implemented new player-facing UI screens and interactive widgets using <strong class="text-gray-100">UMG and C++</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Profiled and optimized UI rendering and widget tick performance, reducing UI frame overhead and nativizing critical Blueprint UI systems to C++.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-400 font-mono mt-0.5">▹</span>
+                  <span>Coordinated across multiple external co-development teams via <strong class="text-gray-100">Perforce and Jira</strong> to align feature delivery, debug shared codebase issues, and drive milestone sign-off.</span>
+                </li>
+              </ul>
+            </div>
 
-								<object width="800" height="1150" data="resources/AseemCV_GeneralDec23.pdf" type="application/pdf">
-									<p>
-										Unable to display PDF file. Click
-										<a href="resources/AseemCV_GeneralDec23.pdf" download="AseemApastamb">here</a>
-										to download instead.
-									</p>
-								</object>
+            <button type="button" onclick="openCaseStudyModal('pc-title')"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-sky-400/10 border border-gray-800 hover:border-sky-400/40 text-xs font-mono text-sky-400 transition cursor-pointer">
+              <span>Inspect Engineering Breakdown</span>
+              <span>→</span>
+            </button>
+          </article>
 
-							</div>
-						</div>
-				</section>
+          <!-- Case Study 3: Undisclosed Simulation Project -->
+          <article class="flex flex-col justify-between rounded-xl bg-[#161f30] border border-gray-800 p-5 sm:p-6 card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-gray-800 text-gray-300 border border-gray-700">
+                  NDA Case Study
+                </span>
+                <span class="font-mono text-xs text-gray-400">PC Simulation</span>
+              </div>
 
-			</div>
+              <h4 class="text-lg font-bold text-gray-100 mb-1">Undisclosed Simulation Project</h4>
+              <p class="font-mono text-xs text-sky-400 mb-4">Unreal Engine 5 • AI &amp; Runtime Perf</p>
 
-		<!-- Footer -->
-			<div id="footer">
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">UE5</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-sky-300">AI</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-sky-300">Pathfinding</span>
+              </div>
 
-				<!-- Copyright -->
-					<ul class="copyright">
-						<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
+              <!-- Impact Bullets -->
+              <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Optimized <strong class="text-gray-100">AI pathfinding systems</strong> to lower navigation query costs and eliminate frame spikes during high-density sequences.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Investigated UE5 systems like MetaHumans and MetaSounds to assess impact of integrating them into existing workflows.</span>
+                </li>
+              </ul>
+            </div>
 
-			</div>
+            <button type="button" onclick="openCaseStudyModal('simulation')"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-sky-400/10 border border-gray-800 hover:border-sky-400/40 text-xs font-mono text-sky-400 transition cursor-pointer">
+              <span>Inspect Engineering Breakdown</span>
+              <span>→</span>
+            </button>
+          </article>
+        </div>
+      </div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+      <!-- Games For Love Compact Experience Card -->
+      <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-7 card-hover">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-lg sm:text-xl font-bold text-gray-100">Games For Love</h3>
+            <span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-gray-800 text-gray-300 border border-gray-700">
+              Gameplay Programmer
+            </span>
+          </div>
+          <div class="font-mono text-xs sm:text-sm text-gray-400 bg-gray-800/50 border border-gray-600/50 px-3 py-1.5 rounded-lg self-start md:self-center">
+            Sep 2023 – Feb 2024
+          </div>
+        </div>
+        <article class="flex flex-col justify-between rounded-xl bg-[#161f30] border border-gray-800 p-5 sm:p-6 card-hover">
+          <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-gray-800 text-gray-300 border border-gray-700">
+                  Public Title
+                </span>
+                <span class="font-mono text-xs text-gray-400">PC Simulation</span>
+              </div>
 
-	</body>
+              <h4 class="text-lg font-bold text-gray-100 mb-1">Jumping Jack</h4>
+              <p class="font-mono text-xs text-sky-400 mb-4">Unreal Engine 5 • Game Jam Project</p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">UE5</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-sky-300">Level Design</span>
+                <span class="px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 font-mono text-[11px] text-sky-300">Prototyping</span>
+              </div>
+
+              <!-- Impact Bullets -->
+              <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+                  <span>Developed <em class="text-gray-100 font-medium">Jumping Jack</em>, a third-person 3D platformer built in Unreal Engine, implementing jetpack flight, directional dash mechanics, and responsive HUD/menu systems tracking fuel, ability cooldowns, and game state transitions.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="openCaseStudyModal('jumping-jack')"
+                      class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0b0f17] hover:bg-sky-400/10 border border-gray-800 hover:border-sky-400/40 text-xs font-mono text-sky-400 transition cursor-pointer">
+                <span>Inspect Engineering Breakdown</span>
+                <span>→</span>
+              </button>
+              <a href="projects/jumpingjack.html"
+                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 text-xs font-mono text-sky-300 transition">
+                <span>Project Page</span>
+                <span>↗</span>
+              </a>
+            </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED ENGINEERING PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">02 // Architecture &amp; Systems</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Selected Engineering Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Project Category Filters">
+          <button type="button" data-filter="all"
+                  class="project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-sky-400/15 text-sky-300 border border-sky-400/50 transition cursor-pointer">
+            All (8)
+          </button>
+          <button type="button" data-filter="engines"
+                  class="project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-[#111827] text-gray-400 border border-gray-800 hover:text-gray-200 transition cursor-pointer">
+            C++ &amp; Custom Engines
+          </button>
+          <button type="button" data-filter="graphics"
+                  class="project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-[#111827] text-gray-400 border border-gray-800 hover:text-gray-200 transition cursor-pointer">
+            Graphics &amp; Tools
+          </button>
+          <button type="button" data-filter="ai-fullstack"
+                  class="project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-[#111827] text-gray-400 border border-gray-800 hover:text-gray-200 transition cursor-pointer">
+            AI &amp; Full-Stack
+          </button>
+          <button type="button" data-filter="prototypes"
+                  class="project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-[#111827] text-gray-400 border border-gray-800 hover:text-gray-200 transition cursor-pointer">
+            Earlier Prototypes
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Project 1: Drifty Thrifty Bang Bang -->
+        <article data-category="engines"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/dtbb.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/dtbb/dtbb_thumb.jpg" alt="Drifty Thrifty Bang Bang" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider mb-1">C++ &amp; Custom Engines</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/dtbb.html" class="hover:text-sky-400 transition">Drifty Thrifty Bang Bang</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                3D vehicular action game built on a custom C++, Lua, and OpenGL engine featuring physics-based vehicle handling, obstacle-avoidance enemy AI, an embedded Lua scripting runtime, and an automated C++ type-reflection serialization system.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Lua</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">OpenGL</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-sky-300">Type Reflection</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('drifty')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/dtbb.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Lights Out — 2D Puzzle Platformer & Custom ECS Engine -->
+        <article data-category="engines"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/lightsout.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/lightsout/lightsout_title.jpg" alt="Lights Out — Custom ECS Engine" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider mb-1">C++ &amp; Custom Engines</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/lightsout.html" class="hover:text-sky-400 transition">Lights Out — Custom ECS Engine</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                2D puzzle platformer powered by a ground-up C++ engine featuring an Entity-Component-System (ECS) architecture, input handling, 2D physics simulation, an in-engine level editor, and asset serialization.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-emerald-300">ECS Architecture</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Level Editor</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Serialization</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('lights-out')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/lightsout.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: 3D Graphics Framework -->
+        <article data-category="graphics"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/rendering.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/rendering/deferred.png" alt="3D Graphics Framework" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider mb-1">Graphics &amp; Tools</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/rendering.html" class="hover:text-sky-400 transition">3D Graphics Framework</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                Real-time 3D rendering framework engineered in C++ and OpenGL/GLSL implementing programmable vertex/fragment shader pipelines, multi-light illumination models, 3D camera systems, and hierarchical scene graph rendering.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-sky-300">OpenGL</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-sky-300">GLSL</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">3D Math</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('graphics-3d')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/rendering.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: 2D Game Engine -->
+        <article data-category="engines"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/2dengine.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/cs529gameengine/level2_1.png" alt="Modular 2D Game Engine" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider mb-1">C++ &amp; Custom Engines</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/2dengine.html" class="hover:text-sky-400 transition">Modular 2D Game Engine</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                Reusable C++ 2D runtime architecture built from scratch featuring component-based game objects, deterministic collision detection, 2D sprite batch rendering, and JSON/file serialization.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">2D Physics</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Memory Mgmt</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Serialization</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('engine-2d')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/2dengine.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5: Bezier Curves & B-Splines in Unity -->
+        <article data-category="graphics"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/curves.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/mat500projects/project2/20pointssmallt.png" alt="Bezier Curves &amp; B-Splines" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider mb-1">Graphics &amp; Tools</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/curves.html" class="hover:text-sky-400 transition">Bezier Curves &amp; B-Splines</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                Interactive computational geometry and spline interpolation tool in C# and Unity implementing parametric Bezier curves, uniform/non-uniform B-splines, control-point manipulation, and C2-continuous camera/path evaluation.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C#</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Unity</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-sky-300">Splines</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Editor Gizmos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('splines')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/curves.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 6: Behaviour Tree – Planning System Hybrid -->
+        <article data-category="ai-fullstack"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/bt-planner.html" class="block h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/bt-planner/bt-planner-1.png" alt="BT-Planner" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider mb-1">AI &amp; Full-Stack</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/bt-planner.html" class="hover:text-sky-400 transition">Behaviour Tree – Planning Hybrid</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                Hybrid autonomous decision-making architecture in C# (Unity) combining the deterministic execution control of Behaviour Trees with the dynamic goal-solving flexibility of Planning Systems.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C#</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Unity</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-emerald-300">Behaviour Trees</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-purple-300">AI Planning</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('bt-planner')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/bt-planner.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 7: Facial Expression Recognition Web Application -->
+        <article data-category="ai-fullstack"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <a href="projects/fer-app.html" class="block h-36 bg-white border-b border-gray-800 relative overflow-hidden group">
+              <img src="resources/fer-app/DeploymentArchitecture.png" alt="Facial Expression Recognition Deployment Architecture" class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300" />
+            </a>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider mb-1">AI &amp; Full-Stack</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">
+                <a href="projects/fer-app.html" class="hover:text-sky-400 transition">Facial Expression Recognition App</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                End-to-end Convolutional Neural Network (CNN) pipeline trained across public datasets to classify 7 human facial expressions, with real-time OpenCV face-overlay inference deployed via a Flask web service.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Python</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-emerald-300">TensorFlow</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-sky-300">OpenCV</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-amber-300">Flask</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 flex gap-2.5">
+            <button type="button" onclick="openProjectModal('fer-app')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <a href="projects/fer-app.html"
+               class="inline-flex items-center justify-center gap-1 py-2.5 px-3.5 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 hover:border-sky-400/60 font-mono text-xs text-sky-300 transition">
+              <span>Full Page</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 8: Earlier Gameplay Prototypes Archive -->
+        <article data-category="prototypes"
+                 class="project-card flex flex-col justify-between rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden card-hover">
+          <div>
+            <!-- Project Thumbnail Header -->
+            <div class="h-36 bg-[#0d131f] border-b border-gray-800 relative overflow-hidden grid grid-cols-3 gap-0.5">
+              <a href="projects/jumpingjack.html" title="Jumping Jack" class="block h-full overflow-hidden group">
+                <img src="resources/jumpingjack/jetpack-ui2.png" alt="Jumping Jack" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </a>
+              <a href="projects/boxshooter.html" title="Box Shooter" class="block h-full overflow-hidden group">
+                <img src="resources/boxshooter/pic4.png" alt="Box Shooter" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </a>
+              <a href="projects/rollermadness.html" title="Roller Madness" class="block h-full overflow-hidden group">
+                <img src="resources/rollermadness/pic3.png" alt="Roller Madness" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </a>
+            </div>
+
+            <div class="p-6">
+              <div class="font-mono text-[11px] text-gray-400 uppercase tracking-wider mb-1">Earlier Prototypes</div>
+              <h3 class="text-lg font-bold text-gray-100 mb-2">Jumping Jack, Box Shooter &amp; Roller Madness</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                Grouped archive of early Unreal Engine and Unity gameplay prototypes covering third-person jetpack/dash traversal &amp; HUD systems (<em class="text-gray-300">Jumping Jack</em>), 3D FPS mechanics (<em class="text-gray-300">Box Shooter</em>), and rigid-body physics arcade gameplay (<em class="text-gray-300">Roller Madness</em>).
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Unreal Engine</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">Unity</span>
+                <span class="px-2 py-0.5 rounded bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">C# / Blueprints</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 space-y-2.5">
+            <button type="button" onclick="openProjectModal('prototypes')"
+                    class="w-full py-2.5 px-4 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-800 hover:border-sky-400/40 font-mono text-xs text-sky-400 transition cursor-pointer">
+              Architecture Details
+            </button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <a href="projects/jumpingjack.html" class="py-1.5 px-2 rounded-lg bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/25 font-mono text-[11px] text-sky-300 text-center transition truncate">Jumping Jack</a>
+              <a href="projects/boxshooter.html" class="py-1.5 px-2 rounded-lg bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/25 font-mono text-[11px] text-sky-300 text-center transition truncate">Box Shooter</a>
+              <a href="projects/rollermadness.html" class="py-1.5 px-2 rounded-lg bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/25 font-mono text-[11px] text-sky-300 text-center transition truncate">Roller Madness</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL SKILLS MATRIX ==================== -->
+  <section id="skills" class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">03 // Core Tooling &amp; Stack</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Technical Skills Matrix</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Languages -->
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-gray-100">Languages</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C++</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C#</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">C</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Java</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Lua</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">GLSL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">HLSL</span>
+          </div>
+        </div>
+
+        <!-- Engines & Frameworks -->
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-gray-100">Engines &amp; Frameworks</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unreal Engine 4/5</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unity</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">UMG</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">OpenGL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Flask</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">OpenCV</span>
+            <span class="px-3 py-0.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200 flex items-center">TensorFlow</span>
+          </div>
+        </div>
+
+        <!-- Profiling & Debugging -->
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-gray-100">Profiling &amp; Debug</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Unreal Insights</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">RenderDoc</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">PIX</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">VS Debugger</span>
+          </div>
+        </div>
+
+        <!-- Tools & Workflows -->
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 card-hover">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-gray-100">Tools &amp; Workflows</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Perforce</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Git</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Jira</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Memory &amp; Frame Optimization</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Debugging</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#161f30] border border-gray-800 font-mono text-xs text-gray-200">Nativization</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESEARCH PUBLICATION & EDUCATION ==================== -->
+  <section class="py-16 sm:py-20 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Research Publication -->
+      <div id="publication">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">04 // Peer-Reviewed Research</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Research Publication</h2>
+        </div>
+
+        <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-8 card-hover">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block font-mono text-xs px-2.5 py-1 rounded bg-emerald-400/10 text-emerald-300 border border-emerald-400/25 mb-3">
+                Springer • Computer Networks and Inventive Communication Technologies, Vol. 58 (2021)
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-gray-100 leading-snug mb-2">
+                Investigating the Impact of Data Analysis and Classification on Parametric and Non-Parametric Machine Learning Techniques: A Proof of Concept
+              </h3>
+              <p class="text-xs sm:text-sm font-mono text-gray-400">
+                Khire, S., Ganorkar, P., <span class="text-sky-400 font-semibold">Apastamb, A.</span>, &amp; Panickar, S. (2021), pp. 211–227. Springer, Singapore.
+              </p>
+            </div>
+
+            <a href="https://link.springer.com/chapter/10.1007/978-981-15-9647-6_17" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161f30] hover:bg-sky-400/15 border border-gray-700 hover:border-sky-400/50 font-mono text-xs text-sky-400 transition self-start">
+              <span>Read on Springer</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-gray-800 pt-5">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+              <span>Benchmarked parametric and non-parametric classifiers (<strong class="text-gray-100">Naive Bayes, Decision Trees, Logistic Regression, and Random Forest</strong>) across multi-feature Wine Quality and Glass Identification datasets.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-mono mt-0.5">▹</span>
+              <span>Analyzed the impact of skewed class distributions by formulating and comparing both binary and multi-class classification pipelines.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-sky-400 font-mono mt-0.5">▹</span>
+              <span>Evaluated model trade-offs rigorously using <strong class="text-gray-100 font-mono">Precision, Recall, F1-Score, and Accuracy</strong> to isolate robustness under class imbalance.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div id="education">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400 block mb-2">05 // Academic Foundation</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Education</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- DigiPen -->
+          <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-7 card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs text-sky-400">Aug 2021 – Apr 2023</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">
+                GPA: 3.92 / 4.00
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-gray-100 mb-1">DigiPen Institute of Technology</h3>
+            <p class="text-sm font-medium text-gray-300 mb-1">Master of Science in Computer Science</p>
+            <p class="font-mono text-xs text-gray-400">Redmond, WA</p>
+          </div>
+
+          <!-- MIT Pune -->
+          <div class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-7 card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs text-sky-400">Aug 2016 – Nov 2020</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-gray-800 text-gray-300 border border-gray-700">
+                GPA: 3.50
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-gray-100 mb-1">Maharashtra Institute of Technology</h3>
+            <p class="text-sm font-medium text-gray-300 mb-1">Bachelor of Engineering in Computer Engineering</p>
+            <p class="font-mono text-xs text-gray-400">Pune, India</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== RESUME & CONTACT SECTION ==================== -->
+  <section id="resume" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">06 // Tailored Resume</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 tracking-tight">Resume &amp; Direct Contact</h2>
+        </div>
+        <button type="button" onclick="window.print()"
+                class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#161f30] border border-gray-800 hover:border-gray-700 font-mono text-xs text-gray-300 transition self-start sm:self-auto cursor-pointer">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print Resume</span>
+        </button>
+      </div>
+
+      <!--
+        The download links below point directly to the resources/resumes paths with fallback Google Docs links right beside them.
+      -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <!-- Games Industry Resume Card -->
+        <div id="resume-card-games" class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-8 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-sky-400/10 text-sky-300 border border-sky-400/30">
+                Games Industry
+              </span>
+              <span class="font-mono text-xs text-gray-400">UE4/5 / C++</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-100 mb-2">Games Industry — Unreal Engine &amp; C++</h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">
+              Tailored for Gameplay, Engine, and Performance Programmer roles. Highlights commercial UE4/UE5 co-development (<em class="text-gray-200">Marvel's Deadpool VR</em> on Meta Quest 3/3S, UMG UI optimization, BP Nativization), custom C++/OpenGL engines, and PIX/RenderDoc profiling.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-gray-800">
+            <div class="flex flex-wrap gap-3">
+              <a href="resources\resumes\AseemCV_Dec26 - Games Industry - Unreal & C++.pdf" download="Aseem_Apastamb_Resume_Games.pdf"
+                 class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-xs sm:text-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download PDF</span>
+              </a>
+              <a href="https://docs.google.com/document/d/1rGpc7YO_aWAYy0FehVm6wBKLGOexRIDiDO7WcUWYi3k/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#161f30] hover:bg-gray-800 border border-gray-700 text-gray-200 font-mono text-xs transition">
+                <span>Google Doc</span>
+                <span>↗</span>
+              </a>
+              <button type="button" onclick="copySummary('games')"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-800 border border-gray-800 text-gray-300 font-mono text-xs transition cursor-pointer">
+                <span id="copy-summary-games-label">Copy Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- General Software Engineering Resume Card -->
+        <div id="resume-card-systems" class="rounded-2xl bg-[#111827] border border-gray-800 p-6 sm:p-8 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-400/10 text-emerald-300 border border-emerald-400/30">
+                Systems &amp; General SWE
+              </span>
+              <span class="font-mono text-xs text-gray-400">C++ / Python / Perf</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-100 mb-2">General Software Engineering — Systems &amp; Performance</h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-5">
+              Tailored for Systems, Infrastructure, and C++/Python Software Engineer roles. Emphasizes rapid onboarding into large external C++ codebases, latency/memory optimization, C++ reflection &amp; serialization frameworks, and AI engineering.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-gray-800">
+            <div class="flex flex-wrap gap-3">
+              <a href="resources\resumes\AseemCV_Dec26 - Software Engineering - Systems & Performance.pdf" download="Aseem_Apastamb_Resume_Systems.pdf"
+                 class="flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-gray-950 font-semibold text-xs sm:text-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download PDF</span>
+              </a>
+              <a href="https://docs.google.com/document/d/15ZdL8P8efQS0wRVYPrTEakx9Kcs6WPRNCTztYOZwuRQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#161f30] hover:bg-gray-800 border border-gray-700 text-gray-200 font-mono text-xs transition">
+                <span>Google Doc</span>
+                <span>↗</span>
+              </a>
+              <button type="button" onclick="copySummary('systems')"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-800 border border-gray-800 text-gray-300 font-mono text-xs transition cursor-pointer">
+                <span id="copy-summary-systems-label">Copy Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Contact Bar -->
+      <div id="contact-bar" class="rounded-2xl bg-[#161f30] border border-gray-800 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-100 mb-1">Let's connect!</h3>
+          <p class="text-sm text-gray-400">Open to Software Engineer roles.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="copyEmail()"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-900 border border-gray-700 hover:border-sky-400/50 font-mono text-xs sm:text-sm text-gray-200 transition cursor-pointer">
+            <span class="text-sky-400">aseem.apastamb.05@gmail.com</span>
+            <span id="footer-copy-badge" class="px-2 py-0.5 rounded bg-gray-800 text-[11px] text-gray-400">Copy</span>
+          </button>
+
+          <a href="tel:+12065816532"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-900 border border-gray-700 font-mono text-xs sm:text-sm text-gray-200 transition">
+            <span>(206) 581-6532</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/aseemapastamb" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-900 border border-gray-700 hover:border-sky-400/50 font-mono text-xs sm:text-sm text-sky-400 transition">
+            <span>LinkedIn</span>
+            <span>↗</span>
+          </a>
+
+          <a href="https://github.com/aseemapastamb" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0b0f17] hover:bg-gray-900 border border-gray-700 hover:border-emerald-400/50 font-mono text-xs sm:text-sm text-emerald-400 transition">
+            <span>GitHub</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gray-800/80 py-8 bg-[#090d14]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+      <p>© 2026 Aseem Apastamb. Built for GitHub Pages.</p>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-sky-400 transition">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ARCHITECTURE / CASE STUDY MODAL ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111827] border border-gray-700 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-gray-800">
+        <div>
+          <span id="modal-eyebrow" class="font-mono text-xs uppercase tracking-wider text-sky-400 block mb-1">Technical Breakdown</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-gray-100">Project Title</h3>
+          <p id="modal-subtitle" class="font-mono text-xs text-gray-400 mt-1">Stack &amp; Timeline</p>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Close modal"
+                class="p-2 rounded-lg bg-[#161f30] hover:bg-gray-800 border border-gray-700 text-gray-400 hover:text-gray-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="py-5 space-y-5 text-sm text-gray-300 leading-relaxed">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div id="modal-actions" class="hidden pb-4 flex flex-wrap items-center gap-2.5"></div>
+
+      <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        <button type="button" onclick="closeModal()"
+                class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-gray-950 font-semibold text-xs transition cursor-pointer">
+          Close Breakdown
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#161f30] border border-emerald-400/50 text-xs sm:text-sm font-mono text-emerald-300 shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // 2. Clipboard Helpers (using execCommand fallback for maximum compatibility)
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmail() {
+      const email = 'aseem.apastamb.05@gmail.com';
+      copyTextFallback(email);
+      const heroBadge = document.getElementById('hero-copy-badge');
+      const footerBadge = document.getElementById('footer-copy-badge');
+      if (heroBadge) heroBadge.textContent = 'copied!';
+      if (footerBadge) footerBadge.textContent = 'Copied!';
+      showToast('Copied aseem.apastamb.05@gmail.com');
+      setTimeout(() => {
+        if (heroBadge) heroBadge.textContent = 'copy';
+        if (footerBadge) footerBadge.textContent = 'Copy';
+      }, 2200);
+    }
+
+    const RESUME_SUMMARIES = {
+      games: "Software Engineer with nearly 3 years of commercial co-development experience profiling, debugging, and optimizing multi-platform Unreal Engine (UE4/UE5) titles across PC and standalone VR. MS in Computer Science (DigiPen) with hands-on expertise in C++ optimization, Blueprint nativization, frame/GPU profiling, and custom C++/OpenGL engine architecture.",
+      systems: "Software Engineer with an MS in Computer Science (3.92 GPA) and nearly 3 years of commercial consultancy experience onboarding rapidly into large, unfamiliar C++ codebases to diagnose production bottlenecks, reduce execution latency, and ship cross-platform features. Proven track record collaborating directly with external engineering teams, communicating effectively, and achieving shared goals."
+    };
+
+    function copySummary(type) {
+      const text = RESUME_SUMMARIES[type];
+      if (!text) return;
+      copyTextFallback(text);
+      const labelEl = document.getElementById(`copy-summary-${type}-label`);
+      if (labelEl) {
+        const orig = labelEl.textContent;
+        labelEl.textContent = 'Copied!';
+        setTimeout(() => { labelEl.textContent = orig; }, 2000);
+      }
+      showToast(`Copied ${type === 'games' ? 'Games Industry' : 'Systems & General SWE'} summary`);
+    }
+
+    // 3. Interactive Project Category Filter Tabs
+    const projectCards = document.querySelectorAll('.project-card');
+    const filterButtons = document.querySelectorAll('.project-filter-btn');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+
+        filterButtons.forEach(b => {
+          if (b === btn) {
+            b.className = 'project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-sky-400/15 text-sky-300 border border-sky-400/50 transition cursor-pointer';
+          } else {
+            b.className = 'project-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-[#111827] text-gray-400 border border-gray-800 hover:text-gray-200 transition cursor-pointer';
+          }
+        });
+
+        projectCards.forEach(card => {
+          const category = card.dataset.category;
+          if (selected === 'all' || category === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Case Study & Project Architecture Modal Data
+    const MODAL_DATA = {
+      'deadpool': {
+        eyebrow: 'Commercial Co-Development Case Study • Disbelief',
+        title: "Marvel's Deadpool VR — Standalone XR Optimization",
+        subtitle: 'Unreal Engine 4 • Meta Quest 3 / 3S • Mar 2024 – Present',
+        tags: ['UE4', 'C++', 'Meta Quest 3/3S', 'Unreal Insights', 'PIX', 'RenderDoc'],
+        links: [
+          { label: 'Meta Quest Store', href: 'https://www.meta.com/quest/marvels-deadpool-vr/', primary: true, external: true },
+          { label: 'Marvel.com Page', href: 'https://www.marvel.com/games/marvels-deadpool-vr', external: true },
+          { label: 'Official Trailer', href: 'https://www.youtube.com/watch?v=Lmm0qSBF_iQ', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Engineering Challenge',
+            body: 'Standalone mobile XR hardware (Meta Quest 3 / 3S) enforces a strict 72 Hz (13.8 ms) frame budget across both CPU game/render threads and tile-based mobile GPU execution while managing tight memory ceilings.'
+          },
+          {
+            heading: 'Profiling & Architectural Execution',
+            body: 'Captured multi-frame CPU traces in Unreal Insights alongside GPU draw-call and shader captures in PIX and RenderDoc to isolate frame spikes. Migrated high-frequency Blueprint gameplay and actor tick loops into native C++, and refactored tightly coupled hard asset references to eliminate cascading memory loads.'
+          },
+          {
+            heading: 'Measured Impact',
+            body: 'Reduced frame times by up to 6 ms (50%) and cut gameplay tick overhead by up to 40%, stabilizing frame pacing at 72 Hz while maintaining clean cross-studio integration with the partner co-development team.'
+          }
+        ]
+      },
+      'pc-title': {
+        eyebrow: 'NDA Commercial Case Study • Disbelief',
+        title: 'Undisclosed PC Title — UI Systems & Multi-Team Co-Dev',
+        subtitle: 'Unreal Engine 4 • C++ / UMG • Perforce & Jira',
+        tags: ['UE4', 'C++', 'UMG', 'UI Performance', 'Perforce', 'Jira'],
+        sections: [
+          {
+            heading: 'Engineering Challenge',
+            body: 'Complex player-facing UI hierarchies and Blueprint-driven widget bindings introduced unnecessary per-frame invalidation and tick costs across a large, multi-studio PC codebase.'
+          },
+          {
+            heading: 'Architectural Execution',
+            body: 'Built new responsive UMG screens backed by native C++ view logic, profiled widget layout/paint costs, and nativized critical Blueprint UI subsystems to C++ to eliminate redundant tick overhead.'
+          },
+          {
+            heading: 'Cross-Team Delivery',
+            body: 'Operated across multiple external co-development teams via Perforce and Jira, triaging shared codebase regressions and driving milestone stability.'
+          }
+        ]
+      },
+      'simulation': {
+        eyebrow: 'NDA Commercial Case Study • Disbelief',
+        title: 'Undisclosed Simulation Project — AI Pathfinding & Runtime Perf',
+        subtitle: 'Unreal Engine 5 • C++ • Unreal Insights',
+        tags: ['UE5', 'C++', 'AI Pathfinding', 'Unreal Insights', 'BP Nativization'],
+        sections: [
+          {
+            heading: 'Engineering Challenge',
+            body: 'Dense simulation sequences triggered navigation query bursts and heavy Blueprint execution spikes that degraded real-time frame consistency in Unreal Engine 5.'
+          },
+          {
+            heading: 'Architectural Execution',
+            body: 'Used Unreal Insights to pinpoint navigation bottlenecks and hot Blueprint execution paths, refactoring bottlenecked logic into native C++ and optimizing AI pathfinding queries to smooth frame times under heavy entity loads.'
+          }
+        ]
+      },
+      'jumping-jack': {
+        eyebrow: 'Games For Love • CauseJam 15',
+        title: 'Jumping Jack — Third-Person 3D Platformer',
+        subtitle: 'Unreal Engine 5 • Blueprints & C++ • Sep 2023 – Feb 2024',
+        tags: ['UE5', 'Blueprints', 'C++', 'HUD / UI', 'Level Design'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/jumpingjack.html', primary: true },
+          { label: 'Play on itch.io', href: 'https://abhijitzala.itch.io/jj-20', external: true },
+          { label: 'GitHub', href: 'https://github.com/tiredbunny/CauseJam15', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Traversal & Pickup Mechanics',
+            body: 'Architected and implemented jetpack flight thrust, directional dash mechanics, and varied power-up pickups (continuous bounce, cosmetic ball swaps, teleporters, and timer bonuses) in Unreal Engine.'
+          },
+          {
+            heading: 'HUD, Menus & Rotating Maze Levels',
+            body: 'Built real-time HUD gauges tracking jetpack fuel, dash/jump readiness, and countdown timers, alongside main/pause menus, level switching, and a rotating 3D maze level.'
+          }
+        ]
+      },
+      'drifty': {
+        eyebrow: 'Custom C++ Engine & Gameplay Architecture',
+        title: 'Drifty Thrifty Bang Bang',
+        subtitle: 'C++ • Lua • OpenGL • Aug 2022 – Apr 2023',
+        tags: ['C++', 'Lua', 'OpenGL', 'Type Reflection', 'Vehicle Physics', 'AI'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/dtbb.html', primary: true },
+          { label: 'GitHub', href: 'https://github.com/aseemapastamb/DTBB', external: true }
+        ],
+        sections: [
+          {
+            heading: 'C++ Type Reflection & Automated Serialization',
+            body: 'Designed a compile-time/runtime type-reflection system in C++ that registered struct and class fields automatically, eliminating boilerplate serialization code for level data, entity archetypes, and tuning parameters.'
+          },
+          {
+            heading: 'Embedded Lua Scripting Runtime',
+            body: 'Exposed core C++ engine bindings to an embedded Lua VM so designers and gameplay programmers could iterate on gadget behaviors, enemy obstacle-avoidance AI, and game rules without recompiling the engine.'
+          },
+          {
+            heading: 'Physics & OpenGL Rendering',
+            body: 'Implemented arcade-tuned vehicle drift physics, suspension/collision response, and real-time 3D OpenGL rendering.'
+          }
+        ]
+      },
+      'lights-out': {
+        eyebrow: 'Custom C++ Engine & Tooling',
+        title: 'Lights Out — 2D Puzzle Platformer',
+        subtitle: 'C++ • Custom ECS • Level Editor • Jan 2022 – Apr 2022',
+        tags: ['C++', 'ECS', '2D Physics', 'Level Editor', 'Asset Serialization'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/lightsout.html', primary: true },
+          { label: 'GitHub', href: 'https://github.com/aseemapastamb/lights-out', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Entity-Component-System (ECS) Core',
+            body: 'Architected a decoupled ECS runtime separating entity identifiers, data components, and update systems for clean cache-friendly iteration across physics, input, and rendering.'
+          },
+          {
+            heading: 'In-Engine Level Editor & Serialization',
+            body: 'Built an integrated level-authoring workflow allowing rapid placement of puzzle triggers, platforms, and lighting states with full asset serialization to disk.'
+          }
+        ]
+      },
+      'graphics-3d': {
+        eyebrow: 'Real-Time Rendering Pipeline',
+        title: '3D Graphics Framework',
+        subtitle: 'C++ • OpenGL • GLSL • DigiPen MS',
+        tags: ['C++', 'OpenGL', 'GLSL', 'Deferred Shading', 'Moment Shadow Maps'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/rendering.html', primary: true },
+          { label: 'GitHub', href: 'https://github.com/aseemapastamb/cs562-ao', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Deferred Shading & Lighting Pipeline',
+            body: 'Implemented a two-pass deferred shading renderer with a 4-target G-Buffer (world position, normals, diffuse, specular), scaling efficiently to large numbers of local lights alongside PBR, HDR IBL, and ambient occlusion.'
+          },
+          {
+            heading: 'Soft Shadows & Compute Shaders',
+            body: 'Implemented Variance and Moment Shadow Maps for realistic soft shadows, using separable horizontal and vertical OpenGL compute shader passes to blur shadow maps.'
+          }
+        ]
+      },
+      'engine-2d': {
+        eyebrow: 'Systems & Runtime Foundation',
+        title: 'Modular 2D Game Engine',
+        subtitle: 'C++ • Component Architecture • DigiPen MS',
+        tags: ['C++', '2D Collision', 'Serialization', 'Game Loop'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/2dengine.html', primary: true },
+          { label: 'GitHub', href: 'https://github.com/aseemapastamb/cs529', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Core Architecture',
+            body: 'Built a standalone C++ 2D game runtime featuring a fixed-timestep update loop, modular component composition, AABB/circle collision detection and resolution, and data-driven object instantiation.'
+          }
+        ]
+      },
+      'splines': {
+        eyebrow: 'Computational Geometry & Tooling',
+        title: 'Bezier Curves & B-Splines in Unity',
+        subtitle: 'C# • Unity • Parametric Splines',
+        tags: ['C#', 'Unity', 'Bezier Curves', 'B-Splines', 'Editor Tooling'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/curves.html', primary: true },
+          { label: 'GitHub', href: 'https://github.com/aseemapastamb/MAT500', external: true }
+        ],
+        sections: [
+          {
+            heading: 'Mathematical Implementation',
+            body: 'Implemented De Casteljau evaluation for arbitrary-degree Bezier curves alongside Newton-form polynomial interpolation and C2-continuous interpolating cubic splines with real-time shell visualization in Unity.'
+          }
+        ]
+      },
+      'bt-planner': {
+        eyebrow: 'Autonomous Agent Architecture',
+        title: 'Behaviour Tree – Planning System Hybrid',
+        subtitle: 'C# • Unity • Jan 2022 – Apr 2022',
+        tags: ['C#', 'Unity', 'Behaviour Trees', 'Goal Planning', 'Game AI'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/bt-planner.html', primary: true }
+        ],
+        sections: [
+          {
+            heading: 'Hybrid Decision-Making Architecture',
+            body: 'Combined deterministic Behaviour Tree selectors/sequences for immediate reactive responses with a goal-oriented action planner that dynamically synthesizes multi-step plans when world state preconditions shift.'
+          }
+        ]
+      },
+      'fer-app': {
+        eyebrow: 'Applied Computer Vision & Web Service',
+        title: 'Facial Expression Recognition Web Application',
+        subtitle: 'Python • TensorFlow • OpenCV • Flask',
+        tags: ['Python', 'TensorFlow', 'OpenCV', 'Pandas', 'Flask', 'CNN'],
+        links: [
+          { label: 'View Full Project Page', href: 'projects/fer-app.html', primary: true }
+        ],
+        sections: [
+          {
+            heading: 'Deep Learning & Preprocessing Pipeline',
+            body: 'Preprocessed multi-source facial expression datasets using OpenCV and Pandas (grayscale normalization, face ROI cropping, augmentation) and trained CNN architectures in TensorFlow to classify 7 human emotions.'
+          },
+          {
+            heading: 'Real-Time Video Inference & Flask Deployment',
+            body: 'Wrapped the trained model into a Flask web application capable of processing both static images and live/uploaded video streams with bounding-box emotion overlays.'
+          }
+        ]
+      },
+      'prototypes': {
+        eyebrow: 'Early Gameplay Prototypes Archive',
+        title: 'Jumping Jack, Box Shooter & Roller Madness',
+        subtitle: 'Unreal Engine & Unity • Gameplay & UI Prototyping',
+        tags: ['Unreal Engine', 'Unity', 'C#', 'Blueprints', 'HUD / UI'],
+        links: [
+          { label: 'Jumping Jack Page', href: 'projects/jumpingjack.html', primary: true },
+          { label: 'Box Shooter Page', href: 'projects/boxshooter.html', primary: true },
+          { label: 'Roller Madness Page', href: 'projects/rollermadness.html', primary: true }
+        ],
+        sections: [
+          {
+            heading: 'Jumping Jack (Games For Love — Unreal Engine)',
+            body: 'Third-person 3D platformer built for a Games For Love game jam featuring jetpack thrust physics, directional air-dash abilities, and real-time HUD gauges for fuel and ability cooldowns.'
+          },
+          {
+            heading: 'Box Shooter & Roller Madness (Unity / C#)',
+            body: 'Foundational 3D Unity prototypes implementing projectile physics, target spawning/scoring loops, camera tracking, and rigid-body obstacle navigation.'
+          }
+        ]
+      }
+    };
+
+    const detailModal = document.getElementById('detail-modal');
+    const modalEyebrow = document.getElementById('modal-eyebrow');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalBody = document.getElementById('modal-body');
+    const modalActions = document.getElementById('modal-actions');
+    const modalTags = document.getElementById('modal-tags');
+
+    function renderModal(data) {
+      if (!data || !detailModal) return;
+      modalEyebrow.textContent = data.eyebrow;
+      modalTitle.textContent = data.title;
+      modalSubtitle.textContent = data.subtitle;
+
+      modalBody.innerHTML = data.sections.map(sec => `
+        <div class="p-4 rounded-xl bg-[#0b0f17] border border-gray-800">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-1.5">${sec.heading}</h4>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${sec.body}</p>
+        </div>
+      `).join('');
+
+      if (modalActions) {
+        if (data.links && data.links.length > 0) {
+          modalActions.innerHTML = data.links.map(link => {
+            const targetAttr = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const cls = link.primary
+              ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/40 font-mono text-xs text-sky-300 transition'
+              : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#161f30] hover:bg-gray-800 border border-gray-700 font-mono text-xs text-gray-200 transition';
+            const arrow = link.external ? '↗' : '→';
+            return `<a href="${link.href}"${targetAttr} class="${cls}"><span>${link.label}</span><span>${arrow}</span></a>`;
+          }).join('');
+          modalActions.classList.remove('hidden');
+        } else {
+          modalActions.innerHTML = '';
+          modalActions.classList.add('hidden');
+        }
+      }
+
+      modalTags.innerHTML = data.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-md bg-[#161f30] border border-gray-800 font-mono text-[11px] text-gray-300">${tag}</span>
+      `).join('');
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openCaseStudyModal(id) {
+      renderModal(MODAL_DATA[id]);
+    }
+
+    function openProjectModal(id) {
+      renderModal(MODAL_DATA[id]);
+    }
+
+    function closeModal() {
+      if (!detailModal) return;
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    if (detailModal) {
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && detailModal && !detailModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
 </html>
